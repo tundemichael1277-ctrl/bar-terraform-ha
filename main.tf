@@ -4,10 +4,11 @@ resource "aws_launch_template" "bar_project_ha_lt" {
   image_id      = "ami-011c04cb040289c2a"
   instance_type = "t3.micro"
   key_name      = "mine"
+  user_data     = filebase64("userdata.sh")
 
-  #   iam_instance_profile {
-  #     name = "EC2-SSM-Role" 
-  #   }
+  iam_instance_profile {
+    name = aws_iam_instance_profile.ec2_profile.id
+  }
 
   network_interfaces {
     associate_public_ip_address = true

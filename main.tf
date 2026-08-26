@@ -1,9 +1,9 @@
 resource "aws_launch_template" "bar_project_ha_lt" {
   name_prefix   = "bar-project-app-"
   description   = "Standard template for web server instances"
-  image_id      = "ami-011c04cb040289c2a"
-  instance_type = "t3.micro"
-  key_name      = "mine"
+  image_id      = var.ami
+  instance_type = var.instance_type
+  key_name      = var.key_name
   user_data     = filebase64("userdata.sh")
 
   iam_instance_profile {
